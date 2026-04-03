@@ -1,251 +1,455 @@
 {% extends 'portfolio/base.html' %}
 {% load static %}
 
-{% block title %}{{ profile.name }} - Portfolio{% endblock %}
+{% block title %}{{ profile.name|default:'Portfolio' }} - Portfolio{% endblock %}
+{% block meta_title %}{{ profile.name|default:'Portfolio' }} - Portfolio{% endblock %}
+{% block meta_description %}Python Developer, Data Scientist, and AI Specialist building Django apps, automation, and data-driven products.{% endblock %}
+
+{% block extra_css %}
+<style>
+    .home-shell {
+        background:
+            radial-gradient(circle at 85% 10%, rgba(37, 99, 235, 0.12), transparent 36%),
+            radial-gradient(circle at 15% 32%, rgba(30, 64, 175, 0.1), transparent 40%),
+            linear-gradient(180deg, #f8fbff 0%, #ffffff 42%, #f3f8ff 100%);
+    }
+
+    .pro-hero {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
+
+    .status-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        background: #e0ecff;
+        color: #153b77;
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 8px 14px;
+        border: 1px solid #bfdbfe;
+    }
+
+    .status-chip::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #16a34a;
+        box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.12);
+    }
+
+    .pro-title {
+        color: #0f172a;
+        font-size: clamp(2.2rem, 4.7vw, 4rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 1rem 0;
+    }
+
+    .pro-title .accent {
+        color: #1d4ed8;
+        display: block;
+    }
+
+    .pro-subtitle {
+        color: #334155;
+        font-size: 1.08rem;
+        max-width: 620px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 1.7rem;
+    }
+
+    .btn-pro {
+        border-radius: 999px;
+        padding: 12px 22px;
+        font-weight: 600;
+        border: 1px solid #1d4ed8;
+        transition: all 0.25s ease;
+    }
+
+    .btn-pro.primary {
+        background: #1d4ed8;
+        color: #fff;
+    }
+
+    .btn-pro.primary:hover {
+        background: #1e40af;
+        border-color: #1e40af;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    .btn-pro.ghost {
+        background: #fff;
+        color: #1d4ed8;
+    }
+
+    .btn-pro.ghost:hover {
+        background: #eff6ff;
+        transform: translateY(-2px);
+    }
+
+    .hero-panel {
+        position: relative;
+        border-radius: 26px;
+        padding: 2rem;
+        background: linear-gradient(145deg, #0f172a 0%, #0b1324 100%);
+        box-shadow: 0 24px 40px rgba(2, 6, 23, 0.26);
+        color: #fff;
+        overflow: hidden;
+    }
+
+    .hero-panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.35), transparent 42%);
+        pointer-events: none;
+    }
+
+    .hero-portrait {
+        width: 220px;
+        height: 220px;
+        border-radius: 18px;
+        object-fit: cover;
+        border: 3px solid rgba(255, 255, 255, 0.25);
+        margin-bottom: 1rem;
+    }
+
+    .panel-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #93c5fd;
+        margin-bottom: 0.2rem;
+    }
+
+    .section-headline {
+        color: #0f172a;
+        font-weight: 700;
+        margin-bottom: 1.6rem;
+    }
+
+    .metric-grid {
+        margin-top: 2.8rem;
+        row-gap: 1rem;
+    }
+
+    .metric-card {
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        padding: 1.2rem 1rem;
+        text-align: center;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .metric-card h3 {
+        margin: 0;
+        color: #1d4ed8;
+        font-size: 1.7rem;
+    }
+
+    .pro-card {
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        box-shadow: 0 14px 24px rgba(15, 23, 42, 0.08);
+        height: 100%;
+    }
+
+    .pro-card .card-body {
+        padding: 1.5rem;
+    }
+
+    .chip {
+        background: #e0ecff;
+        color: #1e3a8a;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .skill-line {
+        margin-bottom: 0.8rem;
+    }
+
+    .skill-bar {
+        height: 8px;
+        border-radius: 999px;
+        background: #dbeafe;
+        overflow: hidden;
+    }
+
+    .skill-progress {
+        height: 100%;
+        width: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #1d4ed8, #38bdf8);
+        transition: width 1s ease;
+    }
+
+    .cta-band {
+        margin-top: 2.5rem;
+        border-radius: 22px;
+        padding: 2.2rem;
+        background: linear-gradient(115deg, #0f172a 0%, #1d4ed8 100%);
+        color: #fff;
+        box-shadow: 0 20px 34px rgba(29, 78, 216, 0.24);
+    }
+
+    @media (max-width: 991px) {
+        .pro-hero {
+            padding-top: 2rem;
+            min-height: auto;
+        }
+
+        .hero-panel {
+            margin-top: 1.5rem;
+        }
+
+        .hero-portrait {
+            width: 180px;
+            height: 180px;
+        }
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="hero-section">
-    <div class="container">
-        <div class="row align-items-center">
-            
-            <!-- Left Content -->
-            <div class="col-lg-6">
-                <div class="hero-content" data-aos="fade-right">
-                    <h1 class="hero-title">{{ profile.name }}</h1>
-                    <p class="hero-subtitle">Python Developer | Data Scientist | AI Specialist</p>
-                    <p class="text-white mb-4">{{ profile.objective|truncatewords:30 }}</p>
-                    <div class="hero-buttons">
-                        <a href="{% url 'portfolio:projects' %}" class="btn btn-primary me-3">View Projects</a>
-                        <a href="{% url 'portfolio:contact' %}" class="btn btn-outline-light">Get In Touch</a>
+<div class="home-shell">
+    <section class="pro-hero">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <span class="status-chip">Currently taking new projects</span>
+                    <h1 class="pro-title">
+                        {{ profile.name|default:'Abid Hussain' }}
+                        <span class="accent">Builds AI-driven digital products</span>
+                    </h1>
+                    <p class="pro-subtitle">
+                        {{ profile.objective|truncatewords:35 }}
+                    </p>
+                    <div class="hero-actions">
+                        <a href="{% url 'portfolio:projects' %}" class="btn-pro primary text-decoration-none">Explore Projects</a>
+                        <a href="{% url 'portfolio:contact' %}" class="btn-pro ghost text-decoration-none">Book a Discussion</a>
+                    </div>
+
+                    <div class="row metric-grid">
+                        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+                            <div class="metric-card">
+                                <h3>{{ featured_projects|length }}</h3>
+                                <small>Featured Builds</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="150">
+                            <div class="metric-card">
+                                <h3>{{ skill_categories|length }}</h3>
+                                <small>Skill Domains</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+                            <div class="metric-card">
+                                <h3>{{ services|length }}</h3>
+                                <small>Service Lines</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="250">
+                            <div class="metric-card">
+                                <h3>{{ education|length }}</h3>
+                                <small>Education Records</small>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Right Image/Icon -->
-            <div class="col-lg-6" data-aos="fade-left">
-                <div class="text-center">
-                    <div class="hero-image">
-                        {# Prefer the uploaded image, fall back to a shipped media file, then to static #}
+                <div class="col-lg-5" data-aos="fade-left">
+                    <aside class="hero-panel text-center text-lg-start">
                         {% if profile.profile_image %}
-                            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="img-fluid rounded-circle shadow-lg" loading="lazy" width="320" height="320">
+                            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name|default:'Profile' }}" class="hero-portrait" loading="lazy" width="220" height="220">
                         {% else %}
-                            {# Try a bundled media fallback (media/abidpic.jpg) which you have in your workspace, else use static #}
-                            <img src="/media/abidpic.jpg" alt="{{ profile.name }}" class="img-fluid rounded-circle shadow-lg" loading="lazy" width="270" height="270">
+                            <img src="/media/abidpic.jpg" alt="{{ profile.name|default:'Profile' }}" class="hero-portrait" loading="lazy" width="220" height="220">
                         {% endif %}
-                    </div>
-                </div>
-            </div>
-
-        </div> <!-- End Row -->
-    </div> <!-- End Container -->
-</section>
-
-<!-- About Section -->
-<section class="section-padding bg-light">
-    <div class="container">
-        <h2 class="section-title text-center" data-aos="fade-up">About Me</h2>
-        <div class="row">
-            <div class="col-lg-8 mx-auto">
-                <div class="card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card-body p-5">
-                        <p class="lead text-center">{{ profile.objective }}</p>
-                        <div class="row mt-4">
-                            <div class="col-md-6">
-                                <ul class="list-unstyled">
-                                    <li><strong>Email:</strong> {{ profile.email }}</li>
-                                    <li><strong>Phone:</strong> {{ profile.phone }}</li>
-                                </ul>
-                            </div>
-                            <div class="col-md-6">
-                                <ul class="list-unstyled">
-                                    <li><strong>Location:</strong> {{ profile.address }}</li>
-                                    <li><strong>Status:</strong> Available for Projects</li>
-                                </ul>
-                            </div>
+                        <p class="panel-label">Primary Focus</p>
+                        <h4 class="mb-2">Python, Django, Data Science, AI Automation</h4>
+                        <p class="mb-3 text-white-75">Delivering robust, secure, and scalable systems from concept to production.</p>
+                        <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
+                            <span class="chip">Production Ready</span>
+                            <span class="chip">API Integration</span>
+                            <span class="chip">Model Deployment</span>
                         </div>
-                        <div class="text-center mt-4">
-                            <a href="{% url 'portfolio:about' %}" class="btn btn-primary">Learn More About Me</a>
-                        </div>
-                    </div>
+                    </aside>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Skills Section -->
-<section class="section-padding">
-    <div class="container">
-        <h2 class="section-title text-center" data-aos="fade-up">Skills & Expertise</h2>
-        <div class="row">
-            {% for category in skill_categories %}
-            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:100 }}">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body text-center">
-                        <i class="{{ category.icon }} fa-3x text-primary mb-3"></i>
-                        <h5 class="card-title">{{ category.name }}</h5>
-                        <div class="skills-list">
-                            {% for skill in category.skills.all|slice:":3" %}
-                            <div class="mb-2">
-                                <div class="d-flex justify-content-between">
+    <section class="section-padding">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between flex-wrap mb-4">
+                <h2 class="section-headline mb-0" data-aos="fade-up">Skill Architecture</h2>
+                <a href="{% url 'portfolio:skills' %}" class="btn btn-outline-primary rounded-pill px-4" data-aos="fade-up">See Full Matrix</a>
+            </div>
+            <div class="row g-4">
+                {% for category in skill_categories %}
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:80 }}">
+                    <article class="pro-card">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <h5 class="mb-0">{{ category.name }}</h5>
+                                <i class="{{ category.icon }} text-primary"></i>
+                            </div>
+                            {% for skill in category.skills.all|slice:":4" %}
+                            <div class="skill-line">
+                                <div class="d-flex justify-content-between small mb-1">
                                     <span>{{ skill.name }}</span>
                                     <span>{{ skill.proficiency }}%</span>
                                 </div>
-                                <div class="skill-bar bg-light rounded-pill">
-                                    <div class="skill-progress bg-primary rounded-pill" style="width: {{ skill.proficiency }}%; height: 6px;"></div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-progress="{{ skill.proficiency }}"></div>
                                 </div>
                             </div>
                             {% endfor %}
-                            {% if category.skills.count > 3 %}
-                            <small class="text-muted">+{{ category.skills.count|add:"-3" }} more skills</small>
+                            {% if category.skills.count > 4 %}
+                            <small class="text-muted">+{{ category.skills.count|add:"-4" }} additional skills</small>
                             {% endif %}
                         </div>
-                    </div>
+                    </article>
                 </div>
-            </div>
-            {% endfor %}
-        </div>
-        <div class="text-center mt-4">
-            <a href="{% url 'portfolio:skills' %}" class="btn btn-primary">View All Skills</a>
-        </div>
-    </div>
-</section>
-
-<!-- Projects Section -->
-<section class="section-padding bg-light">
-    <div class="container">
-        <h2 class="section-title text-center" data-aos="fade-up">Featured Projects</h2>
-        <div class="row">
-            {% for project in featured_projects %}
-            <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:100 }}">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <h5 class="card-title">{{ project.title }}</h5>
-                            {% if project.featured %}
-                            <span class="badge bg-primary">Featured</span>
-                            {% endif %}
-                        </div>
-                        <p class="card-text">{{ project.description|truncatewords:20 }}</p>
-                        <div class="mb-3">
-                            <small class="text-muted">
-                                <i class="fas fa-tags"></i> {{ project.technologies|truncatewords:5 }}
-                            </small>
-                        </div>
-                        <div class="d-flex justify-content-between">
-                            <a href="{% url 'portfolio:project_detail' project.id %}" class="btn btn-outline-primary btn-sm">View Details</a>
-                            {% if project.github_url %}
-                            <a href="{{ project.github_url }}" class="btn btn-outline-secondary btn-sm" target="_blank">
-                                <i class="fab fa-github"></i> Code
-                            </a>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        <div class="text-center mt-4">
-            <a href="{% url 'portfolio:projects' %}" class="btn btn-primary">View All Projects</a>
-        </div>
-    </div>
-</section>
-
-<!-- Services Section -->
-<section class="section-padding">
-    <div class="container">
-        <h2 class="section-title text-center" data-aos="fade-up">Services</h2>
-        <div class="row">
-            {% for service in services %}
-            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:100 }}">
-                <div class="card h-100 text-center shadow-sm">
-                    <div class="card-body">
-                        <i class="{{ service.icon }} fa-3x text-primary mb-3"></i>
-                        <h5 class="card-title">{{ service.title }}</h5>
-                        <p class="card-text">{{ service.description|truncatewords:15 }}</p>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        <div class="text-center mt-4">
-            <a href="{% url 'portfolio:services' %}" class="btn btn-primary">Learn More</a>
-        </div>
-    </div>
-</section>
-
-<!-- Education Section -->
-<section class="section-padding bg-light">
-    <div class="container">
-        <h2 class="section-title text-center" data-aos="fade-up">Education</h2>
-        <div class="row">
-            <div class="col-lg-8 mx-auto">
-                {% for edu in education %}
-                <div class="card mb-3 shadow-sm" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:100 }}">
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-9">
-                                <h5 class="card-title">{{ edu.degree }}</h5>
-                                <h6 class="card-subtitle mb-2 text-muted">{{ edu.institution }}</h6>
-                                {% if edu.description %}
-                                <p class="card-text">{{ edu.description }}</p>
-                                {% endif %}
-                            </div>
-                            <!-- year badge removed as requested -->
-                        </div>
-                    </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-light border">No skills added yet.</div>
                 </div>
                 {% endfor %}
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Contact CTA Section -->
-<section class="section-padding" style="background: var(--gradient);">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto text-center">
-                <h2 class="text-white mb-4" data-aos="fade-up">Ready to Start Your Project?</h2>
-                <p class="text-white mb-4" data-aos="fade-up" data-aos-delay="100">
-                    Let's discuss how I can help bring your ideas to life with cutting-edge technology and innovative solutions.
-                </p>
-                <a href="{% url 'portfolio:contact' %}" class="btn btn-light btn-lg" data-aos="fade-up" data-aos-delay="200">
-                    Get In Touch
-                </a>
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between flex-wrap mb-4">
+                <h2 class="section-headline mb-0" data-aos="fade-up">Featured Case Studies</h2>
+                <a href="{% url 'portfolio:projects' %}" class="btn btn-outline-primary rounded-pill px-4" data-aos="fade-up">All Projects</a>
+            </div>
+            <div class="row g-4">
+                {% for project in featured_projects %}
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:100 }}">
+                    <article class="pro-card">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5>{{ project.title }}</h5>
+                                <span class="chip">Featured</span>
+                            </div>
+                            <p class="text-muted flex-grow-1">{{ project.description|truncatewords:24 }}</p>
+                            <p class="small text-primary mb-3"><i class="fas fa-code"></i> {{ project.technologies|truncatewords:7 }}</p>
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'portfolio:project_detail' project.id %}" class="btn btn-primary btn-sm rounded-pill px-3">View</a>
+                                {% if project.github_url %}
+                                <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+                                    <i class="fab fa-github"></i> Code
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-light border">No featured projects found.</div>
+                </div>
+                {% endfor %}
             </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-headline" data-aos="fade-up">Services and Background</h2>
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="row g-4">
+                        {% for service in services %}
+                        <div class="col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:120 }}">
+                            <article class="pro-card">
+                                <div class="card-body">
+                                    <h5 class="mb-2"><i class="{{ service.icon }} text-primary me-2"></i>{{ service.title }}</h5>
+                                    <p class="text-muted mb-0">{{ service.description|truncatewords:18 }}</p>
+                                </div>
+                            </article>
+                        </div>
+                        {% empty %}
+                        <div class="col-12">
+                            <div class="alert alert-light border">No services configured yet.</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <article class="pro-card h-100" data-aos="fade-left">
+                        <div class="card-body">
+                            <h5 class="mb-3">Education Snapshot</h5>
+                            {% for edu in education|slice:":3" %}
+                            <div class="mb-3 pb-3 border-bottom">
+                                <h6 class="mb-1">{{ edu.degree }}</h6>
+                                <p class="mb-1 text-muted">{{ edu.institution }}</p>
+                                {% if edu.description %}
+                                <small class="text-muted">{{ edu.description|truncatewords:18 }}</small>
+                                {% endif %}
+                            </div>
+                            {% empty %}
+                            <p class="text-muted">No education records available.</p>
+                            {% endfor %}
+                            <a href="{% url 'portfolio:about' %}" class="btn btn-outline-primary rounded-pill px-4">View Full Profile</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cta-band" data-aos="zoom-in" data-aos-delay="100">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mb-3 mb-lg-0">
+                        <h3 class="mb-2">Need a serious engineering partner?</h3>
+                        <p class="mb-0 text-white-75">I design and ship products that align with business goals and real users.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="{% url 'portfolio:contact' %}" class="btn btn-light rounded-pill px-4">Start a Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
-    // Animate skill bars when they come into view
-    document.addEventListener('DOMContentLoaded', () => {
-        const observerOptions = {
-            threshold: 0.5,
-            rootMargin: '0px 0px -100px 0px'
-        };
+    document.addEventListener('DOMContentLoaded', function () {
+        const bars = document.querySelectorAll('.skill-progress');
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
-                    const skillBars = entry.target.querySelectorAll('.skill-progress');
-                    skillBars.forEach(bar => {
-                        const finalWidth = bar.style.width;
-                        bar.style.width = '0%';
-                        setTimeout(() => {
-                            bar.style.width = finalWidth;
-                        }, 100);
-                    });
+                    const bar = entry.target;
+                    const target = bar.getAttribute('data-progress') || '0';
+                    bar.style.width = target + '%';
+                    observer.unobserve(bar);
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.35 });
 
-        document.querySelectorAll('.skills-list').forEach(skillList => {
-            observer.observe(skillList);
+        bars.forEach(function (bar) {
+            observer.observe(bar);
         });
     });
 </script>

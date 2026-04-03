@@ -1,31 +1,149 @@
 {% extends 'portfolio/base.html' %}
 
-{% block title %}{{ post.title }} - {{ profile.name }}{% endblock %}
+{% block title %}{{ post.title }} - {{ profile.name|default:'Abid Hussain' }}{% endblock %}
+{% block extra_head %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "{{ post.title|escapejs }}",
+    "description": "{{ meta_description|escapejs }}",
+    "author": {
+        "@type": "Person",
+        "name": "{{ meta_author|escapejs }}"
+    },
+    "datePublished": "{{ post.published_date|date:'c' }}",
+    "dateModified": "{{ post.created_at|date:'c' }}",
+    "mainEntityOfPage": "{{ site_url }}{{ request.path }}",
+    "image": ["{{ meta_image }}"]
+}
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .blog-detail-shell {
+        background:
+            radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.11), transparent 38%),
+            radial-gradient(circle at 12% 34%, rgba(14, 116, 144, 0.08), transparent 42%),
+            linear-gradient(180deg, #f8fbff 0%, #ffffff 46%, #f2f8ff 100%);
+    }
+
+    .detail-hero {
+        padding: 4.3rem 0 2.2rem;
+    }
+
+    .detail-title {
+        color: #0f172a;
+        font-size: clamp(2rem, 4.8vw, 3.5rem);
+        line-height: 1.08;
+        margin-bottom: 0.8rem;
+    }
+
+    .date-chip {
+        display: inline-block;
+        border-radius: 999px;
+        background: #dbeafe;
+        color: #1e3a8a;
+        padding: 5px 12px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-height: 420px;
+        object-fit: cover;
+        border-radius: 20px;
+        border: 1px solid #cbd5e1;
+        box-shadow: 0 18px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    .article-panel {
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        box-shadow: 0 16px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    .article-panel .card-body {
+        padding: 1.8rem;
+    }
+
+    .post-content {
+        color: #1e293b;
+        font-size: 1.08rem;
+        line-height: 1.85;
+    }
+
+    .post-content h1,
+    .post-content h2,
+    .post-content h3,
+    .post-content h4 {
+        color: #0f172a;
+        margin-top: 1.25rem;
+        margin-bottom: 0.7rem;
+    }
+
+    .post-content p {
+        margin-bottom: 1rem;
+    }
+
+    .back-link {
+        border-radius: 999px;
+    }
+
+    @media (max-width: 991px) {
+        .detail-hero {
+            padding-top: 3.2rem;
+        }
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<section class="section-padding">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-10">
-                {% if post.image %}
-                <div class="mb-5 rounded-2xl overflow-hidden shadow-xl" style="max-height: 500px; overflow: hidden;">
-                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-100" style="height: 100%; object-fit: cover;">
+<div class="blog-detail-shell">
+    <section class="detail-hero">
+        <div class="container">
+            <a href="{% url 'portfolio:blogs' %}" class="btn btn-outline-primary back-link px-4 mb-3">
+                <i class="fas fa-arrow-left me-1"></i>Back to Blogs
+            </a>
+
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <span class="text-uppercase fw-semibold text-primary small">Article</span>
+                    <h1 class="detail-title">{{ post.title }}</h1>
+                    {% if post.published_date %}
+                    <span class="date-chip">Published {{ post.published_date|date:"F d, Y" }}</span>
+                    {% endif %}
                 </div>
-                {% endif %}
-                <div class="card border-0 shadow-lg rounded-2xl">
-                    <div class="card-body p-5">
-                        <h1 class="mb-2" style="font-size: 2.5rem; font-weight: 800;">{{ post.title }}</h1>
-                        {% if post.published_date %}
-                        <p class="text-muted">📅 Published on {{ post.published_date|date:"F d, Y" }}</p>
-                        {% endif %}
-                        <hr style="margin: 2rem 0;">
-                        <div class="post-content" style="font-size: 1.1rem; line-height: 1.8;">
-                            {{ post.content|safe }}
-                        </div>
+                <div class="col-lg-5" data-aos="fade-left">
+                    {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="hero-image" loading="lazy">
+                    {% else %}
+                    <div class="hero-image d-flex align-items-center justify-content-center bg-light text-muted">
+                        <i class="fas fa-newspaper fa-3x"></i>
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <section class="pb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <article class="article-panel card" data-aos="fade-up">
+                        <div class="card-body">
+                            <div class="post-content">
+                                {{ post.content|safe }}
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
 {% endblock %}

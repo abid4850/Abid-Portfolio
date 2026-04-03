@@ -2,6 +2,8 @@ from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.contrib import messages
+from django.utils.html import strip_tags
+from django.utils.text import Truncator
 from ..models import Profile, SkillCategory, Skill, Education, Project, Service, Contact
 from ..models import Blog
 
@@ -63,8 +65,16 @@ def project_detail(request, project_id):
     """Individual project detail page"""
     try:
         project = get_object_or_404(Project, id=project_id)
+        profile = Profile.objects.first()
+        profile_name = getattr(profile, 'name', 'Abid Hussain')
+        project_description = Truncator(strip_tags(project.description or '')).words(30, truncate='...')
+        project_image = f"{request.scheme}://{request.get_host()}{project.image.url}" if project.image else None
         context = {
             'project': project,
+            'meta_title': f'{project.title} - {profile_name}',
+            'meta_description': project_description or f'Project case study for {project.title}.',
+            'meta_image': project_image or f"{request.scheme}://{request.get_host()}/static/professional_headshot.jpg",
+            'meta_image_alt': f'{project.title} project preview',
         }
         return render(request, 'portfolio/project_detail.html', context)
     except Exception as e:
@@ -113,7 +123,18 @@ def blog_detail(request, slug):
     """Individual blog post"""
     try:
         post = get_object_or_404(Blog, slug=slug)
-        return render(request, 'portfolio/blog_detail.html', {'post': post, 'profile': Profile.objects.first()})
+        profile = Profile.objects.first()
+        profile_name = getattr(profile, 'name', 'Abid Hussain')
+        post_description = Truncator(strip_tags(getattr(post, 'excerpt', '') or post.content or '')).words(30, truncate='...')
+        post_image = f"{request.scheme}://{request.get_host()}{post.image.url}" if post.image else None
+        return render(request, 'portfolio/blog_detail.html', {
+            'post': post,
+            'profile': profile,
+            'meta_title': f'{post.title} - {profile_name}',
+            'meta_description': post_description or f'Blog article by {profile_name}.',
+            'meta_image': post_image or f"{request.scheme}://{request.get_host()}/static/professional_headshot.jpg",
+            'meta_image_alt': f'{post.title} featured image',
+        })
     except Exception as e:
         return render(request, 'portfolio/error.html', {'error': str(e)})
 

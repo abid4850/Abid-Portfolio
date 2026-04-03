@@ -19,11 +19,12 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
-from portfolio.sitemaps import StaticViewSitemap, ProjectSitemap
+from portfolio.sitemaps import StaticViewSitemap, ProjectSitemap, BlogSitemap
 
 sitemaps = {
     'static': StaticViewSitemap,
     'projects': ProjectSitemap,
+    'blogs': BlogSitemap,
 }
 
 urlpatterns = [

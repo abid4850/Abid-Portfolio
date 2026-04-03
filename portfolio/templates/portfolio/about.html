@@ -1,107 +1,229 @@
 {% extends 'portfolio/base.html' %}
 
-{% block title %}About - {{ profile.name }}{% endblock %}
+{% block title %}About - {{ profile.name|default:'Abid Hussain' }}{% endblock %}
+{% block meta_title %}About - {{ profile.name|default:'Abid Hussain' }}{% endblock %}
+{% block meta_description %}Learn about Abid Hussain's background, technical focus, and approach to building Python, Django, and AI solutions.{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-shell {
+        background:
+            radial-gradient(circle at 88% 14%, rgba(37, 99, 235, 0.11), transparent 36%),
+            radial-gradient(circle at 18% 34%, rgba(2, 132, 199, 0.1), transparent 40%),
+            linear-gradient(180deg, #f8fbff 0%, #ffffff 46%, #f1f7ff 100%);
+    }
+
+    .about-hero {
+        padding: 4.4rem 0 2.8rem;
+    }
+
+    .about-kicker {
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #1d4ed8;
+        font-weight: 700;
+    }
+
+    .about-title {
+        font-size: clamp(2rem, 4.6vw, 3.5rem);
+        line-height: 1.08;
+        color: #0f172a;
+        margin: 0.6rem 0 0.9rem;
+    }
+
+    .about-subtitle {
+        color: #334155;
+        max-width: 620px;
+        font-size: 1.06rem;
+    }
+
+    .photo-frame {
+        border-radius: 22px;
+        padding: 1rem;
+        background: linear-gradient(145deg, #0f172a 0%, #172554 100%);
+        box-shadow: 0 22px 36px rgba(15, 23, 42, 0.22);
+        text-align: center;
+    }
+
+    .photo-frame img {
+        width: 100%;
+        max-width: 300px;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 3px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .panel {
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 14px 24px rgba(15, 23, 42, 0.08);
+        height: 100%;
+    }
+
+    .panel .card-body {
+        padding: 1.6rem;
+    }
+
+    .meta-row {
+        border-radius: 12px;
+        border: 1px solid #dbeafe;
+        background: #f8fbff;
+        padding: 0.75rem 0.9rem;
+    }
+
+    .timeline-step {
+        position: relative;
+        padding-left: 1.4rem;
+        margin-bottom: 1.1rem;
+    }
+
+    .timeline-step::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #1d4ed8;
+        box-shadow: 0 0 0 5px rgba(29, 78, 216, 0.12);
+    }
+
+    .timeline-step::after {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 1rem;
+        bottom: -1.1rem;
+        width: 1px;
+        background: #cbd5e1;
+    }
+
+    .timeline-step:last-child::after {
+        display: none;
+    }
+
+    @media (max-width: 991px) {
+        .about-hero {
+            padding-top: 3.3rem;
+        }
+
+        .photo-frame {
+            margin-top: 1rem;
+        }
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="hero-section">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6">
-                <div class="hero-content" data-aos="fade-right">
-                    <h1 class="hero-title">About Me</h1>
-                    <p class="hero-subtitle">Get to know more about my journey and expertise</p>
+<div class="about-shell">
+    <section class="about-hero">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <span class="about-kicker">About Profile</span>
+                    <h1 class="about-title">Engineering practical solutions with data and AI</h1>
+                    <p class="about-subtitle">{{ profile.objective|default:'Building reliable, user-centered products through Python, Django, and intelligent automation.' }}</p>
+
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <span class="badge text-bg-primary rounded-pill px-3 py-2">Python Development</span>
+                        <span class="badge text-bg-secondary rounded-pill px-3 py-2">Django Architecture</span>
+                        <span class="badge text-bg-info rounded-pill px-3 py-2">AI Automation</span>
+                    </div>
                 </div>
-            </div>
-            <div class="col-lg-6" data-aos="fade-left">
-                <div class="text-center">
-                    <div class="hero-image">
-                        {# Prefer the uploaded image, fall back to a shipped media file, then to static #}
+                <div class="col-lg-5" data-aos="fade-left">
+                    <div class="photo-frame">
                         {% if profile.profile_image %}
-                            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="img-fluid rounded-circle shadow-lg" loading="lazy" width="320" height="320">
+                            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name|default:'Profile' }}" loading="lazy" width="300" height="300">
                         {% else %}
-                            {# Try a bundled media fallback (media/abidpic.jpg) which you have in your workspace, else use static #}
-                            <img src="/media/abidpic.jpg" alt="{{ profile.name }}" class="img-fluid rounded-circle shadow-lg" loading="lazy" width="320" height="320">
+                            <img src="/media/abidpic.jpg" alt="{{ profile.name|default:'Profile' }}" loading="lazy" width="300" height="300">
                         {% endif %}
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- About Content -->
-<section class="section-padding">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto">
-                <div class="card" data-aos="fade-up">
-                    <div class="card-body p-5">
-                        <h2 class="text-center mb-4">{{ profile.name }}</h2>
-                        <p class="lead">{{ profile.objective }}</p>
-                        
-                        <div class="row mt-5">
-                            <div class="col-md-6">
-                                <h5>Contact Information</h5>
-                                <ul class="list-unstyled">
-                                    <li><i class="fas fa-envelope text-primary me-2"></i> {{ profile.email }}</li>
-                                    <li><i class="fas fa-phone text-primary me-2"></i> {{ profile.phone }}</li>
-                                    <li><i class="fas fa-map-marker-alt text-primary me-2"></i> {{ profile.address }}</li>
-                                </ul>
+    <section class="pb-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-7" data-aos="fade-up">
+                    <article class="panel card">
+                        <div class="card-body">
+                            <h3 class="mb-3">{{ profile.name|default:'Abid Hussain' }}</h3>
+                            <p class="text-body-secondary mb-4">{{ profile.objective }}</p>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="meta-row h-100">
+                                        <small class="text-primary fw-semibold">Email</small>
+                                        <p class="mb-0">{{ profile.email|default:'Not added yet' }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="meta-row h-100">
+                                        <small class="text-primary fw-semibold">Availability</small>
+                                        <p class="mb-0">Open for remote and onsite projects</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="meta-row h-100">
+                                        <small class="text-primary fw-semibold">Location</small>
+                                        <p class="mb-0">{{ profile.address|default:'Not added yet' }}</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="meta-row h-100">
+                                        <small class="text-primary fw-semibold">Nationality</small>
+                                        <p class="mb-0">{{ profile.nationality|default:'Pakistani' }}</p>
+                                    </div>
+                                </div>
+                                {% if profile.marital_status %}
+                                <div class="col-12">
+                                    <div class="meta-row">
+                                        <small class="text-primary fw-semibold">Marital Status</small>
+                                        <p class="mb-0">{{ profile.marital_status }}</p>
+                                    </div>
+                                </div>
+                                {% endif %}
                             </div>
-                            <div class="col-md-6">
-                                <h5>Personal Details</h5>
-                                <ul class="list-unstyled">
-                                    <li><strong>Nationality:</strong> {{ profile.nationality|default:"Pakistani" }}</li>
-                                    {% if profile.marital_status %}
-                                    <li><strong>Marital Status:</strong> {{ profile.marital_status }}</li>
-                                    {% endif %}
-                                </ul>
+
+                            <div class="d-flex flex-wrap gap-2 mt-4">
+                                <a href="{% url 'portfolio:contact' %}" class="btn btn-primary rounded-pill px-4">Contact Me</a>
+                                <a href="{% url 'portfolio:projects' %}" class="btn btn-outline-primary rounded-pill px-4">Review Projects</a>
                             </div>
                         </div>
-                        
-                        <div class="text-center mt-4">
-                            <a href="{% url 'portfolio:contact' %}" class="btn btn-primary me-3">Get In Touch</a>
-                            <a href="{% url 'portfolio:projects' %}" class="btn btn-outline-primary">View My Work</a>
+                    </article>
+                </div>
+
+                <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100">
+                    <article class="panel card">
+                        <div class="card-body">
+                            <h4 class="mb-3">Professional Journey</h4>
+
+                            <div class="timeline-step">
+                                <h6 class="mb-1">Current Focus</h6>
+                                <p class="text-body-secondary mb-0">Building secure Django applications and intelligent AI workflows that improve decision-making and efficiency.</p>
+                            </div>
+
+                            <div class="timeline-step">
+                                <h6 class="mb-1">Technical Expertise</h6>
+                                <p class="text-body-secondary mb-0">Delivering end-to-end systems across backend engineering, data science, automation, and production deployment.</p>
+                            </div>
+
+                            <div class="timeline-step">
+                                <h6 class="mb-1">Vision</h6>
+                                <p class="text-body-secondary mb-0">Helping teams move faster with reliable software foundations and practical AI integration.</p>
+                            </div>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </div>
         </div>
-    </div>
-</section>
-
-<!-- Professional Journey -->
-<section class="section-padding bg-light">
-    <div class="container">
-        <h2 class="section-title" data-aos="fade-up">Professional Journey</h2>
-        <div class="row">
-            <div class="col-lg-8 mx-auto">
-                <div class="timeline">
-                    <div class="card mb-4" data-aos="fade-up">
-                        <div class="card-body">
-                            <h5 class="card-title">Current Focus</h5>
-                            <p class="card-text">Specializing in Python development, Django web applications, and cutting-edge AI/ML solutions. Passionate about creating intelligent, data-driven applications that solve real-world problems.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="card mb-4" data-aos="fade-up" data-aos-delay="100">
-                        <div class="card-body">
-                            <h5 class="card-title">Technical Expertise</h5>
-                            <p class="card-text">Proficient in modern web development frameworks, data science tools, and artificial intelligence technologies. Experienced in building scalable applications and implementing automation solutions.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="card mb-4" data-aos="fade-up" data-aos-delay="200">
-                        <div class="card-body">
-                            <h5 class="card-title">Vision & Goals</h5>
-                            <p class="card-text">Committed to leveraging technology for innovation and driving digital transformation. Always learning and adapting to emerging technologies to deliver exceptional solutions.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+    </section>
+</div>
 {% endblock %}
 

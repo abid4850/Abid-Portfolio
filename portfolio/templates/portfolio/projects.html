@@ -1,96 +1,223 @@
 {% extends 'portfolio/base.html' %}
-{% block title %}Projects — Abid Hussain{% endblock %}
+
+{% block title %}Projects - {{ profile.name|default:'Abid Hussain' }}{% endblock %}
+{% block meta_title %}Projects - {{ profile.name|default:'Abid Hussain' }}{% endblock %}
+{% block meta_description %}Browse selected Python, Django, AI, and automation projects built for practical outcomes.{% endblock %}
+
+{% block extra_css %}
+<style>
+    .projects-shell {
+        background:
+            radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.1), transparent 40%),
+            radial-gradient(circle at 12% 30%, rgba(14, 116, 144, 0.1), transparent 38%),
+            linear-gradient(180deg, #f8fbff 0%, #ffffff 45%, #f3f8ff 100%);
+    }
+
+    .projects-hero {
+        padding: 4.5rem 0 2.5rem;
+    }
+
+    .hero-kicker {
+        display: inline-block;
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #1d4ed8;
+        margin-bottom: 0.6rem;
+    }
+
+    .projects-title {
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 1.08;
+        color: #0f172a;
+        margin-bottom: 0.9rem;
+    }
+
+    .projects-sub {
+        color: #334155;
+        max-width: 680px;
+    }
+
+    .metric-card {
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #dbeafe;
+        padding: 1.2rem 1rem;
+        text-align: center;
+        box-shadow: 0 12px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .metric-card h3 {
+        margin: 0;
+        font-size: 1.8rem;
+        color: #1d4ed8;
+    }
+
+    .project-card {
+        position: relative;
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        box-shadow: 0 16px 26px rgba(15, 23, 42, 0.08);
+        height: 100%;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 34px rgba(15, 23, 42, 0.14);
+    }
+
+    .project-card .card-body {
+        padding: 1.4rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .tag-chip {
+        display: inline-block;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: #1e3a8a;
+        background: #dbeafe;
+        padding: 4px 10px;
+    }
+
+    .project-actions {
+        margin-top: auto;
+    }
+
+    .btn-mini {
+        border-radius: 999px;
+        font-size: 0.85rem;
+        padding: 7px 14px;
+    }
+
+    @media (max-width: 767px) {
+        .projects-hero {
+            padding-top: 3.4rem;
+        }
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<section class="max-w-6xl mx-auto px-6 py-12">
-    <div class="text-center mb-8">
-        <h1 class="text-4xl font-extrabold">Selected Projects</h1>
-        <p class="mt-2 text-slate-600 max-w-2xl mx-auto">
-            A collection of production-grade AI, Data Science, Automation, and ML Engineering projects.
-        </p>
-    </div>
+<div class="projects-shell">
+    <section class="projects-hero">
+        <div class="container">
+            <span class="hero-kicker" data-aos="fade-up">Portfolio Work</span>
+            <h1 class="projects-title" data-aos="fade-up" data-aos-delay="70">Selected Projects with Real-World Impact</h1>
+            <p class="projects-sub" data-aos="fade-up" data-aos-delay="120">
+                A curated set of AI, data, web, and automation solutions designed for performance, maintainability, and measurable business value.
+            </p>
 
-    <!-- Counters -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-        <div class="text-center bg-white dark:bg-[#161b22] p-6 rounded-xl shadow">
-            <div class="counter text-3xl font-bold" data-target="{{ projects|length }}">0</div>
-            <p class="text-sm text-slate-500">Projects</p>
-        </div>
-        <div class="text-center bg-white dark:bg-[#161b22] p-6 rounded-xl shadow">
-            <div class="counter text-3xl font-bold" data-target="32">0</div>
-            <p class="text-sm text-slate-500">Machine Learning Models</p>
-        </div>
-        <div class="text-center bg-white dark:bg-[#161b22] p-6 rounded-xl shadow">
-            <div class="counter text-3xl font-bold" data-target="22">0</div>
-            <p class="text-sm text-slate-500">Full-Stack Applications</p>
-        </div>
-    </div>
-
-    <!-- Projects grid -->
-    <div id="project-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {% for project in projects %}
-        <article class="project-card reveal bg-white dark:bg-[#161b22] rounded-2xl p-6 border border-slate-100 dark:border-[#30363d]">
-            <header class="flex items-start justify-between">
-                <div>
-                    <h3 class="text-xl font-semibold">
-                        <a href="{% url 'portfolio:project_detail' project.id %}" class="hover:underline">{{ project.title }}</a>
-                    </h3>
-                    <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ project.description|truncatewords:18 }}</p>
+            <div class="row g-3 mt-1">
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="metric-card">
+                        <h3 class="count-up" data-target="{{ projects|length }}">0</h3>
+                        <small>Total Projects</small>
+                    </div>
                 </div>
-                <div class="text-3xl opacity-60"><i class="fas fa-project-diagram"></i></div>
-            </header>
-
-            <div class="mt-4 flex flex-wrap gap-2">
-                {% if project.tech_list %}
-                    {% for tech in project.tech_list %}
-                        <span class="px-2 py-1 text-xs bg-slate-100 dark:bg-[#30363d] rounded-full">{{ tech }}</span>
-                    {% endfor %}
-                {% endif %}
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="160">
+                    <div class="metric-card">
+                        <h3 class="count-up" data-target="32">0</h3>
+                        <small>AI/ML Implementations</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="220">
+                    <div class="metric-card">
+                        <h3 class="count-up" data-target="22">0</h3>
+                        <small>Full-Stack Builds</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="280">
+                    <div class="metric-card">
+                        <h3 class="count-up" data-target="100">0</h3>
+                        <small>Client Focus</small>
+                    </div>
+                </div>
             </div>
+        </div>
+    </section>
 
-            <div class="mt-6 flex gap-3">
-                {% if project.live_url %}
-                    <a href="{{ project.live_url }}" target="_blank" class="px-4 py-2 bg-indigo-600 text-white rounded-md text-sm">Live Demo</a>
-                {% endif %}
-                {% if project.github_url %}
-                    <a href="{{ project.github_url }}" target="_blank" class="px-4 py-2 bg-white dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-slate-700 dark:text-slate-200 rounded-md text-sm">GitHub</a>
-                {% endif %}
-                <a href="{% url 'portfolio:project_detail' project.id %}" class="px-4 py-2 bg-slate-50 text-slate-800 rounded-md text-sm">Details</a>
+    <section class="pb-5">
+        <div class="container">
+            <div class="row g-4">
+                {% for project in projects %}
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:90 }}">
+                    <article class="project-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="mb-0">{{ project.title }}</h5>
+                                {% if project.featured %}
+                                <span class="tag-chip">Featured</span>
+                                {% endif %}
+                            </div>
+
+                            <p class="text-muted mb-3">{{ project.description|truncatewords:22 }}</p>
+                            <p class="small text-primary mb-4"><i class="fas fa-code me-1"></i>{{ project.technologies|truncatewords:9 }}</p>
+
+                            <div class="project-actions d-flex flex-wrap gap-2">
+                                <a href="{% url 'portfolio:project_detail' project.id %}" class="btn btn-primary btn-mini">Details</a>
+                                {% if project.live_url %}
+                                <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn btn-outline-primary btn-mini">Live Demo</a>
+                                {% endif %}
+                                {% if project.github_url %}
+                                <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-outline-dark btn-mini">
+                                    <i class="fab fa-github"></i> Code
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-light border">No projects found.</div>
+                </div>
+                {% endfor %}
             </div>
-        </article>
-        {% endfor %}
-    </div>
-</section>
+        </div>
+    </section>
+</div>
+{% endblock %}
 
-<!-- Scripts: Reveal, Counter, VanillaTilt -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
+{% block extra_js %}
 <script>
-    // Reveal on scroll
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, { threshold: 0.1 });
-    reveals.forEach(r => observer.observe(r));
+    document.addEventListener('DOMContentLoaded', function () {
+        const counters = document.querySelectorAll('.count-up');
 
-    // VanillaTilt
-    VanillaTilt.init(document.querySelectorAll('.project-card'), { max: 8, speed: 300, glare: true, "max-glare": 0.25 });
+        const counterObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) {
+                    return;
+                }
 
-    // Counter
-    const counters = document.querySelectorAll('.counter');
-    counters.forEach(counter => {
-        const target = +counter.getAttribute('data-target');
-        let count = 0;
-        const update = () => {
-            if (count < target) {
-                count += Math.ceil(target / 80);
-                counter.innerText = count;
-                requestAnimationFrame(update);
-            } else {
-                counter.innerText = target;
-            }
-        };
-        update();
+                const el = entry.target;
+                const target = parseInt(el.getAttribute('data-target') || '0', 10);
+                let value = 0;
+                const step = Math.max(1, Math.ceil(target / 45));
+
+                const tick = function () {
+                    value += step;
+                    if (value >= target) {
+                        el.textContent = String(target);
+                        return;
+                    }
+                    el.textContent = String(value);
+                    requestAnimationFrame(tick);
+                };
+
+                tick();
+                observer.unobserve(el);
+            });
+        }, { threshold: 0.45 });
+
+        counters.forEach(function (counter) {
+            counterObserver.observe(counter);
+        });
     });
 </script>
-
 {% endblock %}

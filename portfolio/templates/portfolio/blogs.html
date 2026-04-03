@@ -1,38 +1,143 @@
 {% extends 'portfolio/base.html' %}
 
-{% block title %}Blogs - {{ profile.name }}{% endblock %}
+{% block title %}Blogs - {{ profile.name|default:'Abid Hussain' }}{% endblock %}
+{% block meta_title %}Blogs - {{ profile.name|default:'Abid Hussain' }}{% endblock %}
+{% block meta_description %}Read practical notes on Python, Django, data science, AI, and product delivery.{% endblock %}
+
+{% block extra_css %}
+<style>
+    .blogs-shell {
+        background:
+            radial-gradient(circle at 86% 14%, rgba(37, 99, 235, 0.11), transparent 38%),
+            radial-gradient(circle at 14% 32%, rgba(14, 116, 144, 0.09), transparent 42%),
+            linear-gradient(180deg, #f8fbff 0%, #ffffff 44%, #f2f8ff 100%);
+    }
+
+    .blogs-hero {
+        padding: 4.3rem 0 2.4rem;
+    }
+
+    .blogs-title {
+        color: #0f172a;
+        font-size: clamp(2rem, 4.6vw, 3.3rem);
+        line-height: 1.08;
+        margin-bottom: 0.8rem;
+    }
+
+    .blogs-subtitle {
+        color: #334155;
+        max-width: 680px;
+    }
+
+    .blog-card {
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        box-shadow: 0 14px 24px rgba(15, 23, 42, 0.08);
+        overflow: hidden;
+        height: 100%;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .blog-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 34px rgba(15, 23, 42, 0.14);
+    }
+
+    .blog-cover {
+        height: 230px;
+        object-fit: cover;
+        width: 100%;
+    }
+
+    .cover-placeholder {
+        height: 230px;
+        background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 2.2rem;
+    }
+
+    .meta-chip {
+        display: inline-block;
+        border-radius: 999px;
+        background: #dbeafe;
+        color: #1e3a8a;
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        margin-bottom: 0.65rem;
+    }
+
+    .blog-card .card-body {
+        padding: 1.35rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .blog-card .card-title {
+        color: #0f172a;
+        margin-bottom: 0.65rem;
+    }
+
+    .blog-card .card-text {
+        color: #475569;
+    }
+
+    @media (max-width: 991px) {
+        .blogs-hero {
+            padding-top: 3.2rem;
+        }
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<section class="section-padding">
-    <div class="container">
-        <h2 class="section-title text-center">Blogs</h2>
-        <div class="row">
-            {% for post in posts %}
-            <div class="col-lg-6 mb-4">
-                <div class="card h-100 shadow-lg border-0 rounded-lg overflow-hidden transition">
-                    {% if post.image %}
-                    <img src="{{ post.image.url }}" alt="{{ post.title }}" class="card-img-top" style="height: 250px; object-fit: cover;">
-                    {% else %}
-                    <div class="bg-gradient-to-r from-blue-500 to-purple-600" style="height: 250px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
-                    {% endif %}
-                    <div class="card-body">
-                        <h5 class="card-title font-weight-bold">{{ post.title }}</h5>
-                        <p class="text-muted small">{{ post.published_date|date:"M d, Y" }}</p>
-                        {% if post.excerpt %}
-                        <p class="card-text">{{ post.excerpt|truncatewords:20 }}</p>
-                        {% else %}
-                        <p class="card-text">{{ post.content|striptags|truncatewords:20 }}</p>
-                        {% endif %}
-                        <a href="{% url 'portfolio:blog_detail' post.slug %}" class="btn btn-primary mt-3">Read Full Article →</a>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <div class="col-12">
-                <div class="alert alert-info">No blog posts yet.</div>
-            </div>
-            {% endfor %}
+<div class="blogs-shell">
+    <section class="blogs-hero">
+        <div class="container">
+            <span class="text-uppercase fw-semibold text-primary small">Insights</span>
+            <h1 class="blogs-title">Articles on AI, Engineering, and Product Delivery</h1>
+            <p class="blogs-subtitle">Practical notes, implementation patterns, and lessons learned from building real systems.</p>
         </div>
-    </div>
-</section>
+    </section>
+
+    <section class="pb-5">
+        <div class="container">
+            <div class="row g-4">
+                {% for post in posts %}
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:80 }}">
+                    <article class="blog-card card">
+                        {% if post.image %}
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="blog-cover" loading="lazy">
+                        {% else %}
+                        <div class="cover-placeholder"><i class="fas fa-feather-alt"></i></div>
+                        {% endif %}
+
+                        <div class="card-body">
+                            <span class="meta-chip">{{ post.published_date|date:"M d, Y" }}</span>
+                            <h5 class="card-title">{{ post.title }}</h5>
+                            {% if post.excerpt %}
+                            <p class="card-text">{{ post.excerpt|truncatewords:22 }}</p>
+                            {% else %}
+                            <p class="card-text">{{ post.content|striptags|truncatewords:22 }}</p>
+                            {% endif %}
+
+                            <div class="mt-auto pt-2">
+                                <a href="{% url 'portfolio:blog_detail' post.slug %}" class="btn btn-primary rounded-pill px-4">Read Article</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-light border">No blog posts published yet.</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
 {% endblock %}

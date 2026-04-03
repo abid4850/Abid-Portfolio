@@ -1,160 +1,217 @@
 {% extends 'portfolio/base.html' %}
 
 {% block title %}Services - {{ profile.name|default:"Abid Hussain" }}{% endblock %}
+{% block meta_title %}Services - {{ profile.name|default:"Abid Hussain" }}{% endblock %}
+{% block meta_description %}Explore Django development, data science, AI, and automation services tailored to business needs.{% endblock %}
+
+{% block extra_css %}
+<style>
+    .services-shell {
+        background:
+            radial-gradient(circle at 88% 12%, rgba(37, 99, 235, 0.11), transparent 40%),
+            radial-gradient(circle at 12% 34%, rgba(14, 116, 144, 0.1), transparent 38%),
+            linear-gradient(180deg, #f8fbff 0%, #ffffff 44%, #f1f7ff 100%);
+    }
+
+    .services-hero {
+        padding: 4.3rem 0 2.8rem;
+    }
+
+    .services-title {
+        color: #0f172a;
+        font-size: clamp(2rem, 4.6vw, 3.4rem);
+        line-height: 1.08;
+        margin-bottom: 0.9rem;
+    }
+
+    .services-subtitle {
+        color: #334155;
+        max-width: 680px;
+    }
+
+    .service-card {
+        border-radius: 20px;
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        box-shadow: 0 16px 26px rgba(15, 23, 42, 0.08);
+        height: 100%;
+    }
+
+    .service-card .card-body {
+        padding: 1.6rem;
+    }
+
+    .service-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .feature-list li {
+        margin-bottom: 0.45rem;
+        color: #334155;
+    }
+
+    .process-step {
+        border-radius: 18px;
+        border: 1px solid #dbeafe;
+        background: #fff;
+        box-shadow: 0 12px 22px rgba(15, 23, 42, 0.07);
+        padding: 1.2rem;
+        height: 100%;
+    }
+
+    .step-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #1d4ed8;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+    }
+
+    .cta-wrap {
+        border-radius: 22px;
+        padding: 2.2rem;
+        background: linear-gradient(120deg, #0f172a 0%, #1d4ed8 100%);
+        color: #fff;
+        box-shadow: 0 22px 34px rgba(29, 78, 216, 0.24);
+    }
+
+    @media (max-width: 991px) {
+        .services-hero {
+            padding-top: 3.2rem;
+        }
+    }
+</style>
+{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="hero-section">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6">
-                <div class="hero-content" data-aos="fade-right">
-                    <h1 class="hero-title">My Services</h1>
-                    <p class="hero-subtitle">Professional solutions tailored to your business needs</p>
+<div class="services-shell">
+    <section class="services-hero">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <span class="text-uppercase fw-semibold text-primary small">Services</span>
+                    <h1 class="services-title">Engineering and AI services built for outcomes</h1>
+                    <p class="services-subtitle">From architecture to delivery, each service is focused on reliability, scale, and measurable business impact.</p>
                 </div>
-            </div>
-            <div class="col-lg-6" data-aos="fade-left">
-                <div class="text-center">
-                    <i class="fas fa-handshake text-white" style="font-size: 12rem; opacity: 0.3;"></i>
+                <div class="col-lg-4 text-center" data-aos="fade-left">
+                    <i class="fas fa-layer-group text-primary" style="font-size: 7rem; opacity: 0.2;"></i>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Services Section -->
-<section class="section-padding">
-    <div class="container">
-        <div class="row">
-            {% for service in services %}
-            <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:100 }}">
-                <div class="card h-100">
-                    <div class="card-body p-4">
-                        <div class="text-center mb-4">
-                            <i class="{{ service.icon }} fa-4x text-primary mb-3"></i>
-                            <h4 class="card-title">{{ service.title }}</h4>
+    <section class="pb-5">
+        <div class="container">
+            <div class="row g-4">
+                {% for service in services %}
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter|add:90 }}">
+                    <article class="service-card card">
+                        <div class="card-body">
+                            <span class="service-icon"><i class="{{ service.icon }}"></i></span>
+                            <h4 class="mb-2">{{ service.title }}</h4>
+                            <p class="text-muted mb-3">{{ service.description }}</p>
+
+                            <h6 class="mb-2">What is included</h6>
+                            <ul class="feature-list list-unstyled mb-0">
+                                {% if service.title == "Web Development" %}
+                                <li><i class="fas fa-check text-success me-2"></i>Custom Django applications</li>
+                                <li><i class="fas fa-check text-success me-2"></i>API design and integrations</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Production deployment support</li>
+                                {% elif service.title == "Data Science & Analytics" %}
+                                <li><i class="fas fa-check text-success me-2"></i>Data modeling and analysis</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Dashboards and insight reporting</li>
+                                <li><i class="fas fa-check text-success me-2"></i>KPI tracking frameworks</li>
+                                {% elif service.title == "AI & Machine Learning" %}
+                                <li><i class="fas fa-check text-success me-2"></i>Custom ML and AI pipelines</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Model tuning and evaluation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Inference and integration workflows</li>
+                                {% elif service.title == "Automation & Workflows" %}
+                                <li><i class="fas fa-check text-success me-2"></i>Process automation systems</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Scripted integrations and tasks</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Monitoring and reliability checks</li>
+                                {% else %}
+                                <li><i class="fas fa-check text-success me-2"></i>Requirements workshop</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Technical implementation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Delivery and support</li>
+                                {% endif %}
+                            </ul>
                         </div>
-                        <p class="card-text">{{ service.description }}</p>
-                        
-                        <!-- Service Features -->
-                        <div class="mt-4">
-                            {% if service.title == "Web Development" %}
-                            <h6>What's Included:</h6>
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i> Custom Django Applications</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Responsive Design</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Database Integration</li>
-                                <li><i class="fas fa-check text-success me-2"></i> API Development</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Deployment & Maintenance</li>
-                            </ul>
-                            {% elif service.title == "Data Science & Analytics" %}
-                            <h6>What's Included:</h6>
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i> Data Analysis & Visualization</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Statistical Modeling</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Dashboard Creation</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Business Intelligence</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Reporting Solutions</li>
-                            </ul>
-                            {% elif service.title == "AI & Machine Learning" %}
-                            <h6>What's Included:</h6>
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i> Custom AI Models</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Natural Language Processing</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Predictive Analytics</li>
-                                <li><i class="fas fa-check text-success me-2"></i> AI Integration</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Model Optimization</li>
-                            </ul>
-                            {% elif service.title == "Automation & Workflows" %}
-                            <h6>What's Included:</h6>
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-check text-success me-2"></i> Process Automation</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Data Scraping Solutions</li>
-                                <li><i class="fas fa-check text-success me-2"></i> API Integration</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Workflow Optimization</li>
-                                <li><i class="fas fa-check text-success me-2"></i> Custom Scripts</li>
-                            </ul>
-                            {% endif %}
-                        </div>
-                    </div>
+                    </article>
                 </div>
-            </div>
-            {% empty %}
-            <div class="col-12 text-center">
-                <div class="card">
-                    <div class="card-body py-5">
-                        <i class="fas fa-tools fa-5x text-muted mb-4"></i>
-                        <h3>Services Coming Soon</h3>
-                        <p class="text-muted">Service offerings will be displayed here.</p>
-                    </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-light border">No services published yet.</div>
                 </div>
+                {% endfor %}
             </div>
-            {% endfor %}
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Process Section -->
-<section class="section-padding bg-light">
-    <div class="container">
-        <h2 class="section-title" data-aos="fade-up">My Process</h2>
-        <div class="row">
-            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
-                <div class="text-center">
-                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-comments fa-2x"></i>
+    <section class="pb-5">
+        <div class="container">
+            <h3 class="mb-3" data-aos="fade-up">Delivery Process</h3>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="process-step">
+                        <span class="step-badge">1</span>
+                        <h6 class="mt-2">Discovery</h6>
+                        <p class="text-muted mb-0">Align goals, constraints, and expected outcomes.</p>
                     </div>
-                    <h5>1. Consultation</h5>
-                    <p>Understanding your requirements and project goals</p>
                 </div>
-            </div>
-            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="text-center">
-                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-drafting-compass fa-2x"></i>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+                    <div class="process-step">
+                        <span class="step-badge">2</span>
+                        <h6 class="mt-2">Planning</h6>
+                        <p class="text-muted mb-0">Define architecture, milestones, and delivery map.</p>
                     </div>
-                    <h5>2. Planning</h5>
-                    <p>Creating detailed project roadmap and architecture</p>
                 </div>
-            </div>
-            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
-                <div class="text-center">
-                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-code fa-2x"></i>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="process-step">
+                        <span class="step-badge">3</span>
+                        <h6 class="mt-2">Build</h6>
+                        <p class="text-muted mb-0">Develop iteratively with quality and feedback loops.</p>
                     </div>
-                    <h5>3. Development</h5>
-                    <p>Building your solution with best practices and quality code</p>
                 </div>
-            </div>
-            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
-                <div class="text-center">
-                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
-                        <i class="fas fa-rocket fa-2x"></i>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="250">
+                    <div class="process-step">
+                        <span class="step-badge">4</span>
+                        <h6 class="mt-2">Launch</h6>
+                        <p class="text-muted mb-0">Deploy, monitor, and optimize for growth.</p>
                     </div>
-                    <h5>4. Delivery</h5>
-                    <p>Testing, deployment, and ongoing support</p>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- CTA Section -->
-<section class="section-padding" style="background: var(--gradient);">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto text-center">
-                <h2 class="text-white mb-4" data-aos="fade-up">Ready to Get Started?</h2>
-                <p class="text-white mb-4" data-aos="fade-up" data-aos-delay="100">
-                    Let's discuss your project requirements and how I can help you achieve your goals.
-                </p>
-                <div data-aos="fade-up" data-aos-delay="200">
-                    <a href="{% url 'portfolio:contact' %}" class="btn btn-light btn-lg me-3">Start Your Project</a>
-                    <a href="{% url 'portfolio:projects' %}" class="btn btn-outline-light btn-lg">View My Work</a>
+    <section class="pb-5">
+        <div class="container">
+            <div class="cta-wrap" data-aos="zoom-in">
+                <div class="row align-items-center">
+                    <div class="col-lg-8 mb-3 mb-lg-0">
+                        <h3 class="mb-2">Ready to start your project?</h3>
+                        <p class="mb-0 text-white-75">Share your requirements and get a practical execution plan.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a href="{% url 'portfolio:contact' %}" class="btn btn-light rounded-pill px-4 me-2">Start Project</a>
+                        <a href="{% url 'portfolio:projects' %}" class="btn btn-outline-light rounded-pill px-4">See Work</a>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+</div>
 {% endblock %}
 

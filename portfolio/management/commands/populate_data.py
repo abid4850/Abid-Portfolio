@@ -13,7 +13,6 @@ class Command(BaseCommand):
         cv_data = {
             "name": "ABID HUSSAIN",
             "contact": {
-                "phone": "0301-4850613",
                 "email": "abidhussainnoul512@gmail.com",
                 "address": "Lahore, Punjab, Pakistan"
             },
@@ -57,7 +56,6 @@ class Command(BaseCommand):
         profile = Profile.objects.create(
             name=cv_data["name"],
             email=cv_data["contact"]["email"],
-            phone=cv_data["contact"]["phone"],
             address=cv_data["contact"]["address"],
             objective=cv_data["objective"],
             father_name=cv_data["profile"]["father_name"],

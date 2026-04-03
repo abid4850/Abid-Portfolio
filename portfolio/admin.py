@@ -3,7 +3,7 @@ from .models import Profile, SkillCategory, Skill, Education, Project, Service, 
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ['name', 'email', 'phone', 'created_at']
+    list_display = ['name', 'email', 'created_at']
     search_fields = ['name', 'email']
 
 @admin.register(SkillCategory)
