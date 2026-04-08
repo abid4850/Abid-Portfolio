@@ -304,42 +304,86 @@ python manage.py collectstatic --clear --noinput
 
 ## 3. Deployment Script (Automation)
 
-* Pull latest code, install dependencies, migrate database, collect static files, reload uWSGI:
+Create an automated deployment script to pull latest code, install dependencies, migrate database, collect static files, and reload uWSGI:
 
 ```bash
-cd ~/Abid-Portfolio
-git pull origin main
-source ~/.venv/bin/activate
-pip install -r requirements.txt
+nano ~/update_app.sh
+```
+
+Add the following content:
+
+```bash
+#!/bin/bash
+
+# Update script for Django application
+# This script performs a safe update of the Django app
+
+set -e  # Exit on any error
+
+# Log file
+LOG_FILE="/home/django_user/update_app.log"
+echo "$(date): Starting update process" >> $LOG_FILE
+
+# Go to project folder
+cd /home/django_user/Abid-Portfolio || { echo "Failed to cd to project directory" >> $LOG_FILE; exit 1; }
+
+# Activate virtual environment
+source ~/.venv/bin/activate || { echo "Failed to activate virtual environment" >> $LOG_FILE; exit 1; }
+
+# Pull latest code
+echo "Pulling latest code from Git..." >> $LOG_FILE
+git pull origin main >> $LOG_FILE 2>&1 || { echo "Git pull failed" >> $LOG_FILE; exit 1; }
+
+# Install dependencies
+echo "Installing dependencies..." >> $LOG_FILE
+pip install -r requirements.txt >> $LOG_FILE 2>&1 || { echo "Pip install failed" >> $LOG_FILE; exit 1; }
+
+# Run migrations
+echo "Running database migrations..." >> $LOG_FILE
 export DJANGO_SETTINGS_MODULE=abid_portfolio.settings_prod
-python manage.py migrate
-python manage.py collectstatic --noinput
-uwsgi --reload /home/django_user/abid_portfolio.pid
+python manage.py migrate >> $LOG_FILE 2>&1 || { echo "Migration failed" >> $LOG_FILE; exit 1; }
+
+# Collect static files
+echo "Collecting static files..." >> $LOG_FILE
+python manage.py collectstatic --noinput >> $LOG_FILE 2>&1 || { echo "Collectstatic failed" >> $LOG_FILE; exit 1; }
+
+# Reload uWSGI gracefully
+echo "Reloading uWSGI..." >> $LOG_FILE
+uwsgi --reload /home/django_user/abid_portfolio.pid >> $LOG_FILE 2>&1 || { echo "uWSGI reload failed" >> $LOG_FILE; exit 1; }
+
+echo "$(date): Update completed successfully" >> $LOG_FILE
+```
+
+Make it executable:
+
+```bash
+chmod +x ~/update_app.sh
 ```
 
 ## 4. Zero-Downtime Updates
 
-* Reload uWSGI gracefully:
+* Reload uWSGI gracefully to avoid downtime:
 
 ```bash
 uwsgi --reload /home/django_user/abid_portfolio.pid
 ```
 
 * Avoid `uwsgi --stop` unless necessary.
-* Keep a database backup:
+* Keep a database backup before updates:
 
 ```bash
-pg_dump -U ap_user ap_model_db > ~/ap_model_db_backup.sql
+pg_dump -U ap_user ap_model_db > ~/backup/ap_model_db_$(date +%Y%m%d_%H%M%S).sql
 ```
 
 ## 5. Separate Production and Development Settings
 
-* Use `settings_prod.py` for production and `settings_dev.py` for development.
-* Keep sensitive info in environment variables:
+* Use `settings_prod.py` for production and `settings.py` for development.
+* Keep sensitive info in environment variables or a secure config file:
 
 ```bash
-export DATABASE_PASSWORD='yourpassword'
-export SECRET_KEY='yoursecretkey'
+export DATABASE_PASSWORD='your_secure_password'
+export SECRET_KEY='your_django_secret_key'
+export DJANGO_SETTINGS_MODULE=abid_portfolio.settings_prod
 ```
 
 ## 6. Logging and Monitoring
@@ -356,43 +400,53 @@ sudo tail -f /var/log/nginx/access.log
 
 ## 7. Regular Backups
 
-* Database backup:
+* Automate database backups:
 
 ```bash
-pg_dump -U ap_user ap_model_db > ~/backup/ap_model_db_$(date +%F).sql
+# Add to crontab for daily backups at 2 AM
+0 2 * * * pg_dump -U ap_user ap_model_db > ~/backup/ap_model_db_$(date +\%Y\%m\%d).sql
 ```
 
-* Backup media/static files:
+* Backup media and static files:
 
 ```bash
-rsync -av ~/Abid-Portfolio/abid_portfolio/media/ ~/backup/media/
+# Weekly backup
+0 3 * * 0 rsync -av ~/Abid-Portfolio/abid_portfolio/media/ ~/backup/media/ && rsync -av ~/Abid-Portfolio/abid_portfolio/staticfiles/ ~/backup/static/
 ```
 
 ## 8. Staging Environment (Advanced)
 
-* Use a separate staging deployment (e.g., `staging.abidnexus.com`) to test big updates.
-* Merge to production only after testing.
+* Consider setting up a staging deployment (e.g., `staging.yourdomain.com`) to test updates before applying to production.
+* Use a separate database and server resources for staging.
 
-## 9. Optional: Docker Deployment
+## 9. Security Best Practices
 
-* Containerize Django, PostgreSQL, and Nginx using Docker for consistent environment and easy rollback.
+* Regularly update system packages: `sudo apt update && sudo apt upgrade`
+* Use strong passwords and consider SSH key authentication.
+* Configure firewall (ufw): `sudo ufw allow 80,443/tcp`
+* Keep Django and dependencies updated.
+* Use HTTPS everywhere.
+* Implement rate limiting in Nginx if needed.
+
+## 10. Troubleshooting
+
+* If uWSGI fails to start, check logs: `tail -f /home/django_user/abid_portfolio.log`
+* For database issues, verify PostgreSQL is running: `sudo systemctl status postgresql`
+* Test connectivity: `curl -I http://localhost`
+* If static files aren't loading, ensure paths in Nginx config match STATIC_ROOT.
 
 ## Summary Professional Update Workflow
 
 1. Develop on feature branch → push to Git
-2. Test locally
-3. Backup database + media
-4. Pull updates on server (`git pull`)
-5. Install new dependencies
-6. Run migrations (`python manage.py migrate`)
-7. Collect static files (`collectstatic`)
-8. Reload uWSGI gracefully (`uwsgi --reload`)
-9. Monitor logs
-10. Rollback if needed (restore backup)
+2. Test locally (runserver, tests, dry-run migrations)
+3. Backup database and media files
+4. Run automated update script on server
+5. Monitor logs for any issues
+6. Rollback if needed (restore from backup)
 
 ---
 
-*Tip:* I can create a fully automated `update_app.sh` script for you, so updating your site becomes a single safe com
+*Tip:* Always test updates in a staging environment first for major changes. Keep backups before any deployment.
 
 
 ******************************************************************

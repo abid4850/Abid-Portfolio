@@ -112,6 +112,8 @@
                     <article class="blog-card card">
                         {% if post.image %}
                         <img src="{{ post.image.url }}" alt="{{ post.title }}" class="blog-cover" loading="lazy">
+                        {% elif post.secondary_image %}
+                        <img src="{{ post.secondary_image.url }}" alt="{{ post.title }}" class="blog-cover" loading="lazy">
                         {% else %}
                         <div class="cover-placeholder"><i class="fas fa-feather-alt"></i></div>
                         {% endif %}

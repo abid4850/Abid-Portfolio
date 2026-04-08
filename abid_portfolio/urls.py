@@ -19,6 +19,7 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
+from django.views.generic import RedirectView
 from portfolio.sitemaps import StaticViewSitemap, ProjectSitemap, BlogSitemap
 
 sitemaps = {
@@ -28,6 +29,11 @@ sitemaps = {
 }
 
 urlpatterns = [
+    # Backward-compatible admin shortcuts.
+    path('admin/blog', RedirectView.as_view(pattern_name='admin:portfolio_blog_changelist', permanent=False)),
+    path('admin/blog/', RedirectView.as_view(pattern_name='admin:portfolio_blog_changelist', permanent=False)),
+    path('admin/skill', RedirectView.as_view(pattern_name='admin:portfolio_skill_changelist', permanent=False)),
+    path('admin/skill/', RedirectView.as_view(pattern_name='admin:portfolio_skill_changelist', permanent=False)),
     path('admin/', admin.site.urls),
     path('', include('portfolio.urls')),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps},

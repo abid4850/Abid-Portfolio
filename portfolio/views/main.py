@@ -122,11 +122,13 @@ def blogs(request):
 def blog_detail(request, slug):
     """Individual blog post"""
     try:
-        post = get_object_or_404(Blog, slug=slug)
+        post = get_object_or_404(Blog.objects.prefetch_related('inline_images'), slug=slug)
         profile = Profile.objects.first()
         profile_name = getattr(profile, 'name', 'Abid Hussain')
         post_description = Truncator(strip_tags(getattr(post, 'excerpt', '') or post.content or '')).words(30, truncate='...')
-        post_image = f"{request.scheme}://{request.get_host()}{post.image.url}" if post.image else None
+        primary_post_image = post.image or post.secondary_image
+        post_image = f"{request.scheme}://{request.get_host()}{primary_post_image.url}" if primary_post_image else None
+        rendered_content = post.render_content_with_inline_images()
         return render(request, 'portfolio/blog_detail.html', {
             'post': post,
             'profile': profile,
@@ -134,6 +136,7 @@ def blog_detail(request, slug):
             'meta_description': post_description or f'Blog article by {profile_name}.',
             'meta_image': post_image or f"{request.scheme}://{request.get_host()}/static/professional_headshot.jpg",
             'meta_image_alt': f'{post.title} featured image',
+            'rendered_content': rendered_content,
         })
     except Exception as e:
         return render(request, 'portfolio/error.html', {'error': str(e)})

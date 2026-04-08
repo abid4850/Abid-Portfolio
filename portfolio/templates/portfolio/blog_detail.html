@@ -89,8 +89,39 @@
         margin-bottom: 1rem;
     }
 
+    .post-content .blog-inline-image {
+        margin: 1.15rem 0;
+    }
+
+    .post-content .blog-inline-image img {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid #cbd5e1;
+        max-height: 500px;
+        object-fit: cover;
+    }
+
+    .post-content .blog-inline-image figcaption {
+        margin-top: 0.45rem;
+        color: #475569;
+        font-size: 0.92rem;
+        text-align: center;
+    }
+
     .back-link {
         border-radius: 999px;
+    }
+
+    .extra-image-wrap {
+        margin-top: 1.25rem;
+    }
+
+    .extra-image {
+        width: 100%;
+        max-height: 460px;
+        object-fit: cover;
+        border-radius: 16px;
+        border: 1px solid #cbd5e1;
     }
 
     @media (max-width: 991px) {
@@ -120,6 +151,8 @@
                 <div class="col-lg-5" data-aos="fade-left">
                     {% if post.image %}
                     <img src="{{ post.image.url }}" alt="{{ post.title }}" class="hero-image" loading="lazy">
+                    {% elif post.secondary_image %}
+                    <img src="{{ post.secondary_image.url }}" alt="{{ post.title }}" class="hero-image" loading="lazy">
                     {% else %}
                     <div class="hero-image d-flex align-items-center justify-content-center bg-light text-muted">
                         <i class="fas fa-newspaper fa-3x"></i>
@@ -137,8 +170,13 @@
                     <article class="article-panel card" data-aos="fade-up">
                         <div class="card-body">
                             <div class="post-content">
-                                {{ post.content|safe }}
+                                {{ rendered_content|safe }}
                             </div>
+                            {% if post.image and post.secondary_image %}
+                            <div class="extra-image-wrap">
+                                <img src="{{ post.secondary_image.url }}" alt="{{ post.title }} additional image" class="extra-image" loading="lazy">
+                            </div>
+                            {% endif %}
                         </div>
                     </article>
                 </div>

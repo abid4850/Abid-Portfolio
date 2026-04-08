@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.sitemaps',
+    'ckeditor',
     'portfolio',
 ]
 
@@ -147,3 +148,19 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+CKEDITOR_CONFIGS = {
+    'blog_editor': {
+        'toolbar': [
+            ['Format', 'Bold', 'Italic', 'Underline', 'Strike', '-', 'RemoveFormat'],
+            ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'Blockquote'],
+            ['Link', 'Unlink', '-', 'Table', 'HorizontalRule'],
+            ['Undo', 'Redo', '-', 'Find', 'Replace'],
+            ['Source', 'Maximize'],
+        ],
+        'height': 420,
+        'width': 'auto',
+        'removePlugins': 'image,uploadimage,easyimage',
+    }
+}
