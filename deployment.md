@@ -90,7 +90,7 @@ Add:
 from .settings import *
 
 DEBUG = False
-ALLOWED_HOSTS = ['portfolio.abidnexus.com', 'localhost']
+ALLOWED_HOSTS = ['calchub.abidnexus.com', 'localhost']
 
 DATABASES = {
     'default': {
@@ -154,7 +154,7 @@ Create `/etc/nginx/conf.d/Abid-Portfolio.conf`:
 ```nginx
 server {
     listen 80;
-    server_name portfolio.abidnexus.com;
+    server_name calchub.abidnexus.com;
 
     location / {
         include uwsgi_params;
@@ -228,7 +228,7 @@ Add this line (every 3 days at 3 AM):
 
 ```bash
 curl -I http://localhost
-curl -I http://portfolio.abidnexus.com
+curl -I http://calchub.abidnexus.com
 ```
 
 Make sure you see HTTP `200 OK`.

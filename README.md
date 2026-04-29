@@ -146,7 +146,7 @@ Create a `.env` file in the project root:
 
 ```
 DEBUG=True
-ALLOWED_HOSTS=localhost,127.0.0.1,portfolio.abidnexus.com
+ALLOWED_HOSTS=localhost,127.0.0.1,calchub.abidnexus.com
 SECRET_KEY=your-secret-key-here
 DATABASE_URL=sqlite:///db.sqlite3
 ```
@@ -208,7 +208,7 @@ This project is open source and available under the MIT License.
 
 For inquiries about this portfolio or collaboration opportunities:
 - **Email**: [Your Email]
-- **Website**: https://portfolio.abidnexus.com
+- **Website**: https://calchub.abidnexus.com
 
 ## Acknowledgments
 

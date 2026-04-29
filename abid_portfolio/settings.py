@@ -26,10 +26,10 @@ SECRET_KEY = 'django-insecure-gb7k^1*uop5=3$r=$-6z$qky4^4b+vn&11ndz0waa!^@j4l45-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'True').lower() in ('1', 'true', 'yes', 'on')
 
-ALLOWED_HOSTS = [host.strip() for host in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost,portfolio.abidnexus.com').split(',') if host.strip()]
+ALLOWED_HOSTS = [host.strip() for host in os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost,calchub.abidnexus.com').split(',') if host.strip()]
 
 # Canonical site URL used for SEO tags, robots.txt and absolute URLs.
-SITE_URL = os.getenv('SITE_URL', 'https://portfolio.abidnexus.com')
+SITE_URL = os.getenv('SITE_URL', 'https://calchub.abidnexus.com')
 
 CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.getenv('CSRF_TRUSTED_ORIGINS', SITE_URL).split(',') if origin.strip()]
 
